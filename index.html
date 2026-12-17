@@ -1,401 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pay illustration calculators</title>
-<style>
-  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 56rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
-  h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 2px solid #222; padding-bottom: 0.25rem; }
-  h3 { font-size: 1.1rem; margin-top: 0; }
-  h4 { font-size: 1rem; margin: 0 0 0.5rem 0; }
-  .card { border: 1px solid #999; padding: 1rem 1.25rem; margin: 1.5rem 0; }
-  label { display: block; margin-top: 1rem; }
-  input[type="range"] { display: block; width: 100%; margin-top: 0.25rem; }
-  input[type="number"], select { display: block; width: 10rem; margin-top: 0.25rem; }
-  .result { font-size: 1.15rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #ccc; }
-  .note { font-style: italic; color: #555; font-size: 0.9rem; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
-  .scenario { border: 1px solid #999; padding: 1rem; }
-  .scenario.selected { border: 2px solid #222; }
-  .scenario dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.75rem 0 0 0; }
-  .scenario dt { color: #555; }
-  .scenario dd { margin: 0; text-align: right; font-weight: bold; }
-  .toggle { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
-  .toggle button { font: inherit; padding: 0.4rem 0.8rem; border: 1px solid #222; background: #fff; color: #222; cursor: pointer; }
-  .toggle button[aria-pressed="true"] { background: #222; color: #fff; }
-  .is-hidden { display: none !important; }
-  @media (max-width: 40rem) { .cols { grid-template-columns: 1fr; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>What will I owe? | RightHomes Equity Release</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="tool.js"></script>
 </head>
 <body>
-
-<h1>Pay illustration calculators</h1>
-<p>Two calculators, both illustrations. Neither is a quote, and no figure on this page is an agreed rate.</p>
-
-<h2>Calculator 1: slider illustration</h2>
-<p class="note">This is the calculator from the proposal page, built 16 December.</p>
-<p class="note">Illustration only. Not an agreed rate.</p>
-
-<div class="card" data-calc="referral">
-  <h3>If Alex refers a client to Andy</h3>
-  <p>Pay as a share of what a self-generated case is worth to RHER (&pound;1,823.64 net, as set out below).</p>
-  <label>Clients referred this month: <b data-calc-out="clients">1</b>
-    <input type="range" min="0" max="50" step="1" value="1" data-calc-in="clients" aria-label="Clients referred this month">
-  </label>
-  <label>Example share of case value: <b data-calc-out="share">2%</b>
-    <input type="range" min="0" max="50" step="0.5" value="2" data-calc-in="share" aria-label="Example share of case value, percent">
-  </label>
-  <p class="result">Illustrative pay this month: <b data-calc-result="referral">&pound;36.47</b></p>
-  <p class="note">Illustration only. Not an agreed rate.</p>
-  <p class="note">&pound;1,823.64 is 40% of the &pound;4,559.10 average case value, less anything paid to Alex.</p>
-</div>
-
-<h2>Three month views: pessimistic, on target, above target</h2>
-
-<div class="toggle" role="group" aria-label="Choose which view to show">
-  <button type="button" id="btn-pay" aria-pressed="true">My pay, three month views</button>
-  <button type="button" id="btn-old" aria-pressed="false">House price growth, from the old RHER calculator</button>
-</div>
-
-<div id="pane-pay">
-  <p class="note">This block is rebuilt from memory; an earlier version existed in a working copy but never reached the site's saved history, and every figure is an illustration, not an agreed rate.</p>
-
-  <div class="card">
-    <h3>Shared inputs (apply to all three views)</h3>
-    <label>Share of case value (%)
-      <input id="t-share" type="number" min="0" step="0.5" value="2">
-    </label>
-    <label>Rate per 1,000 views (&pound;)
-      <input id="t-rate" type="number" min="0" step="0.25" value="1">
-    </label>
-    <label>Monthly fee (&pound;)
-      <input id="t-fee" type="number" min="0" step="1" value="250">
-    </label>
-    <p class="note">Yearly assumption: if a view's completed cases reach 3, the monthly fee is counted for 6 of the 12 months. Before that, it is not counted.</p>
-  </div>
-
-  <div class="cols">
-    <section class="scenario" data-view="pess">
-      <h4>Pessimistic</h4>
-      <label>Clients referred a month
-        <input data-in="clients" type="number" min="0" step="1" value="0">
-      </label>
-      <label>Counted views a month (thousands)
-        <input data-in="views" type="number" min="0" step="1" value="0">
-      </label>
-      <label>Completed cases in the year
-        <input data-in="cases" type="number" min="0" step="1" value="0">
-      </label>
-      <dl>
-        <dt>Monthly pay</dt><dd data-out="monthly">&pound;0.00</dd>
-        <dt>Yearly total</dt><dd data-out="yearly">&pound;0.00</dd>
-      </dl>
-    </section>
-
-    <section class="scenario" data-view="target">
-      <h4>On target</h4>
-      <label>Clients referred a month
-        <input data-in="clients" type="number" min="0" step="1" value="1">
-      </label>
-      <label>Counted views a month (thousands)
-        <input data-in="views" type="number" min="0" step="1" value="50">
-      </label>
-      <label>Completed cases in the year
-        <input data-in="cases" type="number" min="0" step="1" value="3">
-      </label>
-      <dl>
-        <dt>Monthly pay</dt><dd data-out="monthly">&pound;86.47</dd>
-        <dt>Yearly total</dt><dd data-out="yearly">&pound;2,537.64</dd>
-      </dl>
-    </section>
-
-    <section class="scenario" data-view="above">
-      <h4>Above target</h4>
-      <label>Clients referred a month
-        <input data-in="clients" type="number" min="0" step="1" value="3">
-      </label>
-      <label>Counted views a month (thousands)
-        <input data-in="views" type="number" min="0" step="1" value="150">
-      </label>
-      <label>Completed cases in the year
-        <input data-in="cases" type="number" min="0" step="1" value="6">
-      </label>
-      <dl>
-        <dt>Monthly pay</dt><dd data-out="monthly">&pound;259.42</dd>
-        <dt>Yearly total</dt><dd data-out="yearly">&pound;4,613.04</dd>
-      </dl>
-    </section>
-  </div>
-</div>
-
-<div id="pane-old" class="is-hidden">
-  <p class="note">From the old RHER website calculator, removed 11 December. These are client figures and have nothing to do with my pay.</p>
-  <p class="note">Source: synthetic demo assumptions only. Not lender data or market rates.</p>
-
-  <div class="card">
-    <h3>Inputs</h3>
-    <label>Estimated home value (&pound;)
-      <input id="old-property" type="number" min="0" step="1" value="300000">
-    </label>
-    <label>Amount to release (&pound;)
-      <input id="old-amount" type="number" min="0" step="1" value="50000">
-    </label>
-    <label>Years
-      <input id="old-years" type="number" min="1" step="1" value="15">
-    </label>
-    <label>Annual interest rate (%)
-      <input id="old-rate" type="number" min="0" step="any" value="6.5">
-    </label>
-    <label>Growth rate 1 (% a year)
-      <input id="old-g1" type="number" min="0" step="any" value="0">
-    </label>
-    <label>Growth rate 2 (% a year)
-      <input id="old-g2" type="number" min="0" step="any" value="2">
-    </label>
-    <label>Growth rate 3 (% a year)
-      <input id="old-g3" type="number" min="0" step="any" value="4">
-    </label>
-    <label>Selected growth rate
-      <select id="old-selected">
-        <option value="0">Growth rate 1</option>
-        <option value="1" selected>Growth rate 2</option>
-        <option value="2">Growth rate 3</option>
-      </select>
-    </label>
-    <p id="old-headline" class="result"></p>
-    <p class="note">Illustration only. Not an agreed rate.</p>
-  </div>
-
-  <div class="cols" id="old-cols">
-    <section class="scenario" data-col="0">
-      <h4>0% a year</h4>
-      <dl>
-        <dt>Home value</dt><dd data-home></dd>
-        <dt>Amount owed</dt><dd data-owed></dd>
-        <dt>What&rsquo;s left</dt><dd data-left></dd>
-      </dl>
-    </section>
-    <section class="scenario" data-col="1">
-      <h4>2% a year</h4>
-      <dl>
-        <dt>Home value</dt><dd data-home></dd>
-        <dt>Amount owed</dt><dd data-owed></dd>
-        <dt>What&rsquo;s left</dt><dd data-left></dd>
-      </dl>
-    </section>
-    <section class="scenario" data-col="2">
-      <h4>4% a year</h4>
-      <dl>
-        <dt>Home value</dt><dd data-home></dd>
-        <dt>Amount owed</dt><dd data-owed></dd>
-        <dt>What&rsquo;s left</dt><dd data-left></dd>
-      </dl>
-    </section>
-  </div>
-  <p class="note">Interest is added once a year. What&rsquo;s left means the home value minus the amount owed, shown as &pound;0 if the amount owed is higher than the home value. It does not include fees or selling costs.</p>
-</div>
-
-<h2>Calculator 2: the template figures model</h2>
-<p class="note">These are the template figures that were on the proposal page on 16 and 17 December and were later removed; they are placeholders for discussion, not a quote.</p>
-<p class="note">Illustration only. Not an agreed rate.</p>
-
-<div class="card">
-  <h3>Monthly model</h3>
-  <label>Clients referred this month
-    <input id="m2-clients" type="number" min="0" step="1" value="1">
-  </label>
-  <label>Referral share of the &pound;1,823.64 case value (%)
-    <input id="m2-share" type="number" min="0" step="0.5" value="2">
-  </label>
-  <label>Counted social media views this month (thousands)
-    <input id="m2-views" type="number" min="0" step="1" value="0">
-  </label>
-  <label>Rate per 1,000 views (&pound;)
-    <input id="m2-rate" type="number" min="0" step="0.25" value="1">
-  </label>
-  <p class="note">Historical note: pay per views was to be reviewed once a channel passed 250,000 views a month.</p>
-  <label>Completed cases so far
-    <input id="m2-cases" type="number" min="0" step="1" value="0">
-  </label>
-  <label>Flat monthly fee (&pound;)
-    <input id="m2-fee" type="number" min="0" step="1" value="250">
-  </label>
-  <p class="note">The &pound;250 a month only starts once 3 cases have completed.</p>
-
-  <p>Client referrals: <b id="m2-referral">&pound;36.47</b></p>
-  <p>Social media views: <b id="m2-social">&pound;0.00</b></p>
-  <p>Flat monthly fee: <b id="m2-flat">&pound;0.00</b></p>
-  <p class="result">Illustrative monthly total: <b id="m2-total">&pound;36.47</b></p>
-  <p class="note">Illustration only. Not an agreed rate.</p>
-</div>
-
-<div>
-  <h3>What counts as a real lead (from the same template)</h3>
-  <p>For client referrals, a lead counts once Alex gets Andy a client.</p>
-  <p>For other channels, a qualified lead is one on the lead scoring sheet: a named person with a property in RHER's range and genuine interest, logged and accepted by an adviser.</p>
-  <p>A bought lead only counts once it has been called and confirmed real.</p>
-  <p class="note">The &pound;500 website handover was a separate one-off payment. It is not part of the monthly model above.</p>
-</div>
-
-<div class="card">
-  <h3>How to use this</h3>
-  <p>Alex and James will move the sliders together to agree what underperforming, on target and overperforming months look like, and set Alex's monthly fee and share from that.</p>
-</div>
-
-<script>
-(function () {
-  var CASE_VALUE = 1823.64;
-  var MONEY = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
-
-  // Adds a pound sign, two decimals and thousands commas.
-  function formatGBP(n) {
-    return "\u00a3" + n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,");
-  }
-
-  function readValue(el) {
-    var v = Number(el.value);
-    return isFinite(v) && v > 0 ? v : 0;
-  }
-
-  // Calculator 1: slider referral card.
-  Array.prototype.slice.call(document.querySelectorAll("[data-calc]")).forEach(function (card) {
-    var kind = card.getAttribute("data-calc");
-    var inputs = {};
-    Array.prototype.slice.call(card.querySelectorAll("[data-calc-in]")).forEach(function (el) {
-      inputs[el.getAttribute("data-calc-in")] = el;
-    });
-    var outs = {};
-    Array.prototype.slice.call(card.querySelectorAll("[data-calc-out]")).forEach(function (el) {
-      outs[el.getAttribute("data-calc-out")] = el;
-    });
-    var resultEl = card.querySelector("[data-calc-result='" + kind + "']");
-
-    function update() {
-      if (kind === "referral") {
-        var clients = Number(inputs.clients.value);
-        var share = Number(inputs.share.value);
-        outs.clients.textContent = String(clients);
-        outs.share.textContent = share + "%";
-        resultEl.textContent = formatGBP(clients * (share / 100) * CASE_VALUE);
-      }
-    }
-
-    Object.keys(inputs).forEach(function (key) {
-      inputs[key].addEventListener("input", update, { passive: true });
-    });
-    update();
-  });
-
-  // Toggle between the pay view and the old house price view. One pane shown at a time.
-  var btnPay = document.getElementById("btn-pay");
-  var btnOld = document.getElementById("btn-old");
-  var panePay = document.getElementById("pane-pay");
-  var paneOld = document.getElementById("pane-old");
-
-  function showPane(which) {
-    var pay = which === "pay";
-    panePay.classList.toggle("is-hidden", !pay);
-    paneOld.classList.toggle("is-hidden", pay);
-    btnPay.setAttribute("aria-pressed", String(pay));
-    btnOld.setAttribute("aria-pressed", String(!pay));
-  }
-  btnPay.addEventListener("click", function () { showPane("pay"); });
-  btnOld.addEventListener("click", function () { showPane("old"); });
-  showPane("pay");
-
-  // Three month views (pay): shared inputs, one column per view.
-  // Monthly pay is rounded to pennies first, so the yearly total is exactly 12 x the monthly figure shown, plus fees.
-  var views3 = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
-
-  function updateViews() {
-    var share = readValue(document.getElementById("t-share"));
-    var rate = readValue(document.getElementById("t-rate"));
-    var fee = readValue(document.getElementById("t-fee"));
-    views3.forEach(function (col) {
-      var clients = readValue(col.querySelector("[data-in='clients']"));
-      var views = readValue(col.querySelector("[data-in='views']"));
-      var cases = readValue(col.querySelector("[data-in='cases']"));
-      var monthly = Math.round((clients * (share / 100) * CASE_VALUE + views * rate) * 100) / 100;
-      var yearly = monthly * 12 + (cases >= 3 ? fee * 6 : 0);
-      col.querySelector("[data-out='monthly']").textContent = formatGBP(monthly);
-      col.querySelector("[data-out='yearly']").textContent = formatGBP(yearly);
-    });
-  }
-
-  Array.prototype.slice.call(document.querySelectorAll("[data-in], #t-share, #t-rate, #t-fee")).forEach(function (el) {
-    el.addEventListener("input", updateViews);
-  });
-  updateViews();
-
-  // Old house price view: roll-up copied from the old RHER calculator (old-tool.js, atYear).
-  // Percent inputs are percentages (6.5 means 6.5%).
-  function atYear(amount, property, rate, growth, year) {
-    var owed = amount * Math.pow(1 + rate / 100, year);
-    var home = property * Math.pow(1 + growth / 100, year);
-    return { year: year, owed: owed, home: home, left: Math.max(0, home - owed) };
-  }
-
-  var oldCols = Array.prototype.slice.call(document.querySelectorAll("#old-cols [data-col]"));
-
-  function updateOld() {
-    var property = readValue(document.getElementById("old-property"));
-    var amount = readValue(document.getElementById("old-amount"));
-    var years = Math.max(1, Math.round(readValue(document.getElementById("old-years"))));
-    var rate = readValue(document.getElementById("old-rate"));
-    var growth = [
-      readValue(document.getElementById("old-g1")),
-      readValue(document.getElementById("old-g2")),
-      readValue(document.getElementById("old-g3"))
-    ];
-    var selected = Number(document.getElementById("old-selected").value);
-
-    var head = atYear(amount, property, rate, growth[selected], years);
-    document.getElementById("old-headline").textContent =
-      "If you released " + MONEY.format(amount) + " today, you could owe about " + MONEY.format(head.owed) +
-      " after " + years + (years === 1 ? " year" : " years") + ", if no payments are made.";
-
-    oldCols.forEach(function (col) {
-      var i = Number(col.getAttribute("data-col"));
-      var row = atYear(amount, property, rate, growth[i], years);
-      col.classList.toggle("selected", i === selected);
-      col.querySelector("h4").textContent = growth[i] + "% a year" + (i === selected ? " (selected)" : "");
-      col.querySelector("[data-home]").textContent = MONEY.format(row.home);
-      col.querySelector("[data-owed]").textContent = MONEY.format(row.owed);
-      col.querySelector("[data-left]").textContent = MONEY.format(row.left);
-    });
-  }
-
-  ["old-property", "old-amount", "old-years", "old-rate", "old-g1", "old-g2", "old-g3", "old-selected"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", updateOld);
-    document.getElementById(id).addEventListener("change", updateOld);
-  });
-  updateOld();
-
-  // Calculator 2: template figures model.
-  // Total = clients x share x case value + thousands of views x rate + (fee only once 3 cases have completed).
-  function readNumber(id) {
-    var v = Number(document.getElementById(id).value);
-    return isFinite(v) && v > 0 ? v : 0;
-  }
-
-  function updateModel2() {
-    var referral = readNumber("m2-clients") * (readNumber("m2-share") / 100) * CASE_VALUE;
-    var social = readNumber("m2-views") * readNumber("m2-rate");
-    var flat = readNumber("m2-cases") >= 3 ? readNumber("m2-fee") : 0;
-    document.getElementById("m2-referral").textContent = formatGBP(referral);
-    document.getElementById("m2-social").textContent = formatGBP(social);
-    document.getElementById("m2-flat").textContent = formatGBP(flat);
-    document.getElementById("m2-total").textContent = formatGBP(referral + social + flat);
-  }
-
-  ["m2-clients", "m2-share", "m2-views", "m2-rate", "m2-cases", "m2-fee"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", updateModel2);
-  });
-  updateModel2();
-})();
-</script>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap brand"><img src="assets/rher-logo.png" alt="Right Homes Equity Release Ltd" width="185"></div>
+  </header>
+  <p id="draft" class="draft">DRAFT - illustrative figures, not approved for publication</p>
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Lifetime mortgage illustration</p>
+        <h1>What will I owe?</h1>
+        <p class="lede">See how the amount you owe could change over time, and what might be left from the value of your home for your family.</p>
+        <p id="source" hidden></p>
+      </div>
+    </div>
+    <div class="wrap workspace">
+      <noscript><p class="notice">Turn on JavaScript to use this illustration.</p></noscript>
+      <div id="load" class="notice" role="status" hidden>Loading illustration figures…</div>
+      <div id="offline" class="card" hidden>
+        <h2>Open the figures file</h2>
+        <p>To use this illustration offline, choose <strong>data/rates.json</strong> from the prototype folder. The file stays on your device.</p>
+        <label for="data-file">Illustration figures file</label>
+        <input id="data-file" type="file" accept=".json,application/json">
+      </div>
+      <div class="layout">
+        <section id="details" class="card details" aria-labelledby="details-title" hidden>
+          <p class="eyebrow">01 / Your details</p>
+          <h2 id="details-title">Set your example</h2>
+          <p class="muted">Start with the example or change the figures to explore.</p>
+          <form id="inputs" novalidate autocomplete="off">
+            <div class="field">
+              <label for="application">Application type</label>
+              <select id="application"><option value="single">Single</option><option value="joint">Joint</option></select>
+            </div>
+            <div class="field">
+              <label for="age">Age of the youngest homeowner</label>
+              <p id="age-joint" class="hint" hidden>For a joint application, enter the younger homeowner’s age.</p>
+              <input id="age" type="number" inputmode="numeric" step="1" required aria-describedby="age-help age-joint age-error">
+              <p id="age-help" class="hint"></p><p id="age-error" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="property">Estimated home value (£)</label>
+              <input id="property" type="number" inputmode="numeric" step="1" required aria-describedby="property-help property-error">
+              <p id="property-help" class="hint"></p><p id="property-error" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="amount">Amount to release (£)</label>
+              <input id="amount" type="number" inputmode="numeric" step="1" required aria-describedby="cap amount-error">
+              <label for="amount-slider" class="slider-label">Adjust amount to release</label>
+              <input id="amount-slider" type="range" step="1" aria-describedby="cap">
+              <p id="cap" class="hint"></p><p id="amount-error" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="rate">Annual interest rate (%)</label>
+              <input id="rate" type="number" inputmode="decimal" step="any" required aria-describedby="rate-help rate-error">
+              <p id="rate-help" class="hint"></p><p id="rate-error" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="growth">Annual house price growth</label>
+              <select id="growth"></select>
+            </div>
+            <a id="jump-result" class="result-link" href="#result-title">Go to your illustration <span aria-hidden="true">↓</span></a>
+          </form>
+          <p id="error-announcement" class="sr-only" role="status" aria-atomic="true"></p>
+        </section>
+        <section id="result" class="result" aria-labelledby="result-title" hidden>
+          <div class="card result-summary">
+            <p class="eyebrow">02 / Your illustration</p>
+            <h2 id="result-title" tabindex="-1">What you could owe</h2>
+            <p class="notice">This is an illustration only, not advice, a quote or a guarantee. Interest builds up on interest, so the amount owed grows faster over time. Your adviser will give you a personalised illustration.</p>
+            <div id="result-content" hidden>
+              <p id="headline" class="headline"></p>
+              <p id="doubling"></p>
+              <p id="print-inputs" class="print-only"></p>
+            </div>
+            <p id="invalid-result" class="notice" hidden>Check the highlighted fields to see your illustration.</p>
+            <p id="result-announcement" class="sr-only" role="status" aria-atomic="true"></p>
+            <p class="risk">Equity Release: This is a lifetime mortgage. To understand the features and risks, please ask for a personalised illustration. Check that this mortgage will meet your needs if you want to move or sell your home or you want your family to inherit it. If you are in any doubt, seek independent advice.</p>
+          </div>
+          <div id="breakdown" hidden>
+            <div class="card timeline">
+              <h3>How it could change over time</h3>
+              <p id="timeline-context" class="muted"></p>
+              <figure aria-hidden="true">
+                <ul class="legend"><li><i class="owed-key"></i>Amount owed</li><li><i class="home-key"></i>Home value</li><li><i class="left-key"></i>What’s left</li></ul>
+                <svg id="chart" xmlns="http://www.w3.org/2000/svg" focusable="false"></svg>
+              </figure>
+              <details id="year-details">
+                <summary>View year-by-year figures</summary>
+                <table class="year-table">
+                  <caption id="year-caption"></caption>
+                  <thead><tr class="print-only print-draft" hidden><td colspan="4">DRAFT - illustrative figures, not approved for publication</td></tr><tr><th scope="col">Year</th><th scope="col">Amount owed</th><th scope="col">Home value</th><th scope="col">What’s left</th></tr></thead>
+                  <tbody id="year-rows"></tbody>
+                </table>
+              </details>
+            </div>
+            <div class="card comparison">
+              <p class="print-only print-draft">DRAFT - illustrative figures, not approved for publication</p>
+              <h3 id="comparison-title"></h3>
+              <p class="muted">Compare three assumed rates of house price growth.</p>
+              <div id="scenarios" class="scenarios"></div>
+              <div class="family">
+                <p id="family"></p>
+                <p id="shortfall" hidden></p>
+                <p>House prices can fall as well as rise. If the home is worth less than shown, there could be less left for your family.</p>
+              </div>
+              <p id="comparison-note" class="muted" hidden></p>
+              <p class="muted">What’s left means the home value minus the amount owed, shown as £0 if the amount owed is higher than the home value. This does not show any shortfall as an amount left.</p>
+              <p class="muted">The illustration assumes a single release, no repayments and a fixed effective annual interest rate. Interest is added once a year. It does not include fees or selling costs.</p>
+            </div>
+          </div>
+          <aside class="card contact" aria-labelledby="contact-title">
+            <h3 id="contact-title">Talk to an adviser</h3>
+            <p>A fee may be charged for mortgage advice. The exact amount will depend on your circumstances, however will usually be; £1,495 for lifetime mortgages, £995 for complex residential and later life mortgages, and £595 for straight forward residential and later life mortgages.</p>
+            <div class="links">
+              <a href="tel:01216670160" data-event="cta_call_clicked">Call 0121 667 0160</a>
+              <a href="https://wa.me/441216670160" data-event="cta_whatsapp_clicked">Message us on WhatsApp</a>
+              <a href="https://www.rher.co.uk/contact" data-event="cta_contact_clicked">Contact RightHomes</a>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap"><p>RightHomes Equity Release Ltd is an appointed representative of The Right Mortgage Ltd, which is regulated by the Financial Conduct Authority. Registered in England and Wales No. 14787844. Registered address: Churchfields House, 36 Vicar Street, Dudley, West Midlands, DY2 8RG.</p></div></footer>
 </body>
 </html>

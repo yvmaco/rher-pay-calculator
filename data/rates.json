@@ -1,0 +1,27 @@
+{
+  "verified": false,
+  "as_of_date": null,
+  "source": "Synthetic demo assumptions only. Not lender data or market rates.",
+  "default_interest_rate": 6.5,
+  "default_growth_rate": 2,
+  "growth_rates": [0, 2, 4],
+  "example": { "age": 65, "property": 300000, "amount": 50000 },
+  "limits": {
+    "age": [55, 95],
+    "property": [70000, 5000000],
+    "interest_rate": [0, 20],
+    "minimum_release": 1,
+    "projection_end_age": 100,
+    "projection_max_years": 40,
+    "comparison_year": 15
+  },
+  "max_ltv_by_age": {
+    "55": 20, "56": 21, "57": 22, "58": 23, "59": 24,
+    "60": 25, "61": 26, "62": 27, "63": 28, "64": 29,
+    "65": 30, "66": 31, "67": 32, "68": 33, "69": 34,
+    "70": 35, "71": 36, "72": 37, "73": 38, "74": 39,
+    "75": 40, "76": 41, "77": 42, "78": 43, "79": 44,
+    "80": 45, "81": 46, "82": 47, "83": 48, "84": 49,
+    "85": 50, "86": 50, "87": 50, "88": 50, "89": 50, "90": 50
+  }
+}
