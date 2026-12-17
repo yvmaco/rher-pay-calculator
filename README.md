@@ -11,6 +11,8 @@ Files:
 
 ## Quick start
 
+The pay scenario view lives at `pay.html` (and on the live site at https://yvmaco.github.io/rher-pay-calculator/pay.html). The main page is the old RHER calculator.
+
 **Easiest, no download:** open the live page at https://yvmaco.github.io/rher-pay-calculator/
 
 **No terminal:** download the repo as a ZIP from the GitHub page, unzip, then double click `index.html`. Note: when the page is opened from a file, it does not load `data/rates.json` by itself. It shows an "Open the figures file" box instead, and you need to choose `data/rates.json` in that box. Some browsers may not show the figures otherwise.

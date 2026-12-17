@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My pay: pessimistic, on target, above target</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 56rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.5rem; }
+  h3 { font-size: 1.1rem; margin-top: 0; }
+  h4 { font-size: 1rem; margin: 0 0 0.5rem 0; }
+  .card { border: 1px solid #999; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  label { display: block; margin-top: 1rem; }
+  input[type="number"] { display: block; width: 10rem; margin-top: 0.25rem; }
+  .note { font-style: italic; color: #555; font-size: 0.9rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+  .scenario { border: 1px solid #999; padding: 1rem; }
+  .scenario dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.75rem 0 0 0; }
+  .scenario dt { color: #555; }
+  .scenario dd { margin: 0; text-align: right; font-weight: bold; }
+  @media (max-width: 40rem) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<h1>My pay: pessimistic, on target, above target</h1>
+<p class="note">Rebuilt from the figures that were on the proposal page. Every number is an illustration, not an agreed rate.</p>
+
+<div class="card">
+  <h3>Shared inputs (apply to all three views)</h3>
+  <label>Share of case value (%)
+    <input id="t-share" type="number" min="0" step="0.5" value="2">
+  </label>
+  <label>Rate per 1,000 views (&pound;)
+    <input id="t-rate" type="number" min="0" step="0.25" value="1">
+  </label>
+  <label>Monthly fee (&pound;)
+    <input id="t-fee" type="number" min="0" step="1" value="250">
+  </label>
+  <p class="note">Yearly assumption: if a view's completed cases reach 3, the monthly fee is counted for 6 of the 12 months. Before that, it is not counted.</p>
+</div>
+
+<div class="cols">
+  <section class="scenario" data-view="pess">
+    <h4>Pessimistic</h4>
+    <label>Clients referred a month
+      <input data-in="clients" type="number" min="0" step="1" value="0">
+    </label>
+    <label>Counted views a month (thousands)
+      <input data-in="views" type="number" min="0" step="1" value="0">
+    </label>
+    <label>Completed cases in the year
+      <input data-in="cases" type="number" min="0" step="1" value="0">
+    </label>
+    <dl>
+      <dt>Monthly pay</dt><dd data-out="monthly">&pound;0.00</dd>
+      <dt>Yearly total</dt><dd data-out="yearly">&pound;0.00</dd>
+    </dl>
+  </section>
+
+  <section class="scenario" data-view="target">
+    <h4>On target</h4>
+    <label>Clients referred a month
+      <input data-in="clients" type="number" min="0" step="1" value="1">
+    </label>
+    <label>Counted views a month (thousands)
+      <input data-in="views" type="number" min="0" step="1" value="50">
+    </label>
+    <label>Completed cases in the year
+      <input data-in="cases" type="number" min="0" step="1" value="3">
+    </label>
+    <dl>
+      <dt>Monthly pay</dt><dd data-out="monthly">&pound;86.47</dd>
+      <dt>Yearly total</dt><dd data-out="yearly">&pound;2,537.64</dd>
+    </dl>
+  </section>
+
+  <section class="scenario" data-view="above">
+    <h4>Above target</h4>
+    <label>Clients referred a month
+      <input data-in="clients" type="number" min="0" step="1" value="3">
+    </label>
+    <label>Counted views a month (thousands)
+      <input data-in="views" type="number" min="0" step="1" value="150">
+    </label>
+    <label>Completed cases in the year
+      <input data-in="cases" type="number" min="0" step="1" value="6">
+    </label>
+    <dl>
+      <dt>Monthly pay</dt><dd data-out="monthly">&pound;259.42</dd>
+      <dt>Yearly total</dt><dd data-out="yearly">&pound;4,613.04</dd>
+    </dl>
+  </section>
+</div>
+
+<script>
+(function () {
+  var CASE_VALUE = 1823.64;
+
+  // Adds a pound sign, two decimals and thousands commas.
+  function formatGBP(n) {
+    return "\u00a3" + n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,");
+  }
+
+  function readValue(el) {
+    var v = Number(el.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  // Monthly pay is rounded to pennies first, so the yearly total is exactly 12 x the monthly figure shown, plus fees.
+  var views3 = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
+
+  function updateViews() {
+    var share = readValue(document.getElementById("t-share"));
+    var rate = readValue(document.getElementById("t-rate"));
+    var fee = readValue(document.getElementById("t-fee"));
+    views3.forEach(function (col) {
+      var clients = readValue(col.querySelector("[data-in='clients']"));
+      var views = readValue(col.querySelector("[data-in='views']"));
+      var cases = readValue(col.querySelector("[data-in='cases']"));
+      var monthly = Math.round((clients * (share / 100) * CASE_VALUE + views * rate) * 100) / 100;
+      var yearly = monthly * 12 + (cases >= 3 ? fee * 6 : 0);
+      col.querySelector("[data-out='monthly']").textContent = formatGBP(monthly);
+      col.querySelector("[data-out='yearly']").textContent = formatGBP(yearly);
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-in], #t-share, #t-rate, #t-fee")).forEach(function (el) {
+    el.addEventListener("input", updateViews);
+  });
+  updateViews();
+})();
+</script>
+
+</body>
+</html>
