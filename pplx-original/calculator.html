@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculator | RHER lead generation proposal</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=erode@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark">R</span><span>RHER lead generation<small>Proposal for Andy Wright</small></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+<nav class="main" id="nav"><a href="index.html">The problem</a><a href="research.html">What we researched</a><a href="plan.html">The plan</a><a href="costs.html">Costs and fees</a><a href="calculator.html" aria-current=page>Calculator</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<section class="hero" style="padding-bottom:20px">
+  <div class="eyebrow">5 of 5 &middot; Calculator</div>
+  <h1>Try the numbers yourself.</h1>
+  <p class="lede">Move the sliders to set the media budget and how Alexander is paid. Every result shows three outcomes: under target, on target and above target, so you can see the downside as well as the upside.</p>
+</section>
+
+<div class="calc">
+  <aside class="controls">
+    <div class="panel">
+      <h3>Media spend</h3>
+      <div class="chips" id="budgetChips">
+        <button data-b="0">Organic only</button><button data-b="500">&pound;500</button><button data-b="1000">&pound;1,000</button><button data-b="2500">&pound;2,500</button>
+      </div>
+      <div class="field">
+        <label for="budget">Monthly ad budget <output id="budgetOut"></output></label>
+        <input type="range" id="budget" min="0" max="3000" step="50" value="500">
+        <div class="hint" id="splitHint"></div>
+      </div>
+      <div class="field">
+        <label for="start">Paid ads start in month <output id="startOut"></output></label>
+        <input type="range" id="start" min="2" max="6" step="1" value="3">
+        <div class="hint">The plan is organic only for the first two months.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Alexander's pay</h3>
+      <div class="seg" role="group" aria-label="Fee structure">
+        <button id="mFixed" aria-pressed="true">Fixed monthly</button>
+        <button id="mHybrid" aria-pressed="false">Retainer + %</button>
+      </div>
+      <div id="fixedBox">
+        <div class="field">
+          <label for="fixedFee">Monthly fee <output id="fixedOut"></output></label>
+          <input type="range" id="fixedFee" min="0" max="3000" step="50" value="1000">
+        </div>
+      </div>
+      <div id="hybridBox" hidden>
+        <div class="field">
+          <label for="retainer">Monthly retainer <output id="retOut"></output></label>
+          <input type="range" id="retainer" min="0" max="2000" step="50" value="500">
+        </div>
+        <div class="field">
+          <label for="pct">Share of case value per completed case <output id="pctOut"></output></label>
+          <input type="range" id="pct" min="0" max="25" step="1" value="10">
+          <div class="hint" id="pctHint"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="other">Other monthly costs <output id="otherOut"></output></label>
+        <input type="range" id="other" min="0" max="500" step="10" value="0">
+        <div class="hint">Software, AI video tools, VAT if charged.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <details class="adv">
+        <summary>Advanced assumptions</summary>
+        <div class="field">
+          <label for="caseValue">Average case value (&pound;)</label>
+          <input class="num-in" type="number" id="caseValue" min="0" step="10" value="4559.10">
+        </div>
+        <div class="field">
+          <label for="share">RHER share of case value (%)</label>
+          <input class="num-in" type="number" id="share" min="0" max="100" step="1" value="40">
+          <div class="hint">RHER's split on self-generated website cases. Introducer and other cases currently give RHER about 10%.</div>
+        </div>
+        <div class="field">
+          <label for="gshare">Google share of the budget <output id="gshareOut"></output></label>
+          <input type="range" id="gshare" min="0" max="100" step="5" value="100">
+          <div class="hint"><a href="#" id="gshareAuto">Reset to the plan's split</a></div>
+        </div>
+        <table class="assump">
+          <thead><tr><th></th><th>Under</th><th>On</th><th>Above</th></tr></thead>
+          <tbody id="assumpBody"></tbody>
+        </table>
+        <p class="hint" style="font-size:12.5px;color:var(--ink-3)">CPL is cost per lead. Conversion is the share of enquiries that become cases.</p>
+        <button class="btn ghost" id="resetAll" style="margin-top:8px;font-size:13px;padding:8px 14px">Reset everything</button>
+      </details>
+    </div>
+  </aside>
+
+  <div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>Three outcomes over the first 12 months</h3>
+      <p class="note" style="margin:4px 0 14px">Based on conservative, central and upside assumptions from the research.</p>
+      <div class="scen" id="scen"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Enquiries a month</h3>
+      <div class="chart-box"><canvas id="enqChart" aria-label="Monthly enquiries by scenario"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h3>What RHER puts in and gets back</h3>
+      <div class="chart-box"><canvas id="moneyChart" aria-label="Cost and income by scenario"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h3 id="feeCurveTitle">RHER's result at different fee levels</h3>
+      <p class="note" style="margin:4px 0 10px" id="feeCurveNote"></p>
+      <div class="chart-box"><canvas id="feeCurve" aria-label="RHER result against Alexander's fee"></canvas></div>
+    </div>
+
+    <div class="callout gold" style="margin-top:16px">
+      <h3>Reading the results</h3>
+      <p>Cases are counted in the month the enquiry arrives. Completions and cash usually follow 2 to 4 months later, so year 1 understates the full return. "RHER result" compares against doing nothing, which is about 19 enquiries and 2.9 cases a year anyway.</p>
+    </div>
+  </div>
+</div>
+</div>
+<div class="wrap"><div class="next"><a class="btn ghost" href="costs.html">Back: Costs and fees</a></div></div>
+
+</main>
+<footer><div class="wrap">
+<p><b>Right Homes Equity Release Limited</b>: internal discussion draft, December 2026. Prepared by James Sudworth with Alexander Couling, for Andy Wright.</p>
+<p>All figures are planning scenarios built from RHER's own data and published benchmarks. They are not forecasts or promises of results. Not for clients or publication.</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="model.js"></script>
+<script src="calculator.js"></script>
+</body>
+</html>
