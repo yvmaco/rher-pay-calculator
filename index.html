@@ -5,16 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pay illustration calculators</title>
 <style>
-  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 56rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
   h1 { font-size: 1.5rem; }
   h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 2px solid #222; padding-bottom: 0.25rem; }
   h3 { font-size: 1.1rem; margin-top: 0; }
+  h4 { font-size: 1rem; margin: 0 0 0.5rem 0; }
   .card { border: 1px solid #999; padding: 1rem 1.25rem; margin: 1.5rem 0; }
   label { display: block; margin-top: 1rem; }
   input[type="range"] { display: block; width: 100%; margin-top: 0.25rem; }
-  input[type="number"] { display: block; width: 10rem; margin-top: 0.25rem; }
+  input[type="number"], select { display: block; width: 10rem; margin-top: 0.25rem; }
   .result { font-size: 1.15rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #ccc; }
   .note { font-style: italic; color: #555; font-size: 0.9rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+  .scenario { border: 1px solid #999; padding: 1rem; }
+  .scenario.selected { border: 2px solid #222; }
+  .scenario dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.75rem 0 0 0; }
+  .scenario dt { color: #555; }
+  .scenario dd { margin: 0; text-align: right; font-weight: bold; }
+  .toggle { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+  .toggle button { font: inherit; padding: 0.4rem 0.8rem; border: 1px solid #222; background: #fff; color: #222; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: #222; color: #fff; }
+  .is-hidden { display: none !important; }
+  @media (max-width: 40rem) { .cols { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -38,6 +50,151 @@
   <p class="result">Illustrative pay this month: <b data-calc-result="referral">&pound;36.47</b></p>
   <p class="note">Illustration only. Not an agreed rate.</p>
   <p class="note">&pound;1,823.64 is 40% of the &pound;4,559.10 average case value, less anything paid to Alex.</p>
+</div>
+
+<h2>Three month views: pessimistic, on target, above target</h2>
+
+<div class="toggle" role="group" aria-label="Choose which view to show">
+  <button type="button" id="btn-pay" aria-pressed="true">My pay, three month views</button>
+  <button type="button" id="btn-old" aria-pressed="false">House price growth, from the old RHER calculator</button>
+</div>
+
+<div id="pane-pay">
+  <p class="note">This block is rebuilt from memory; an earlier version existed in a working copy but never reached the site's saved history, and every figure is an illustration, not an agreed rate.</p>
+
+  <div class="card">
+    <h3>Shared inputs (apply to all three views)</h3>
+    <label>Share of case value (%)
+      <input id="t-share" type="number" min="0" step="0.5" value="2">
+    </label>
+    <label>Rate per 1,000 views (&pound;)
+      <input id="t-rate" type="number" min="0" step="0.25" value="1">
+    </label>
+    <label>Monthly fee (&pound;)
+      <input id="t-fee" type="number" min="0" step="1" value="250">
+    </label>
+    <p class="note">Yearly assumption: if a view's completed cases reach 3, the monthly fee is counted for 6 of the 12 months. Before that, it is not counted.</p>
+  </div>
+
+  <div class="cols">
+    <section class="scenario" data-view="pess">
+      <h4>Pessimistic</h4>
+      <label>Clients referred a month
+        <input data-in="clients" type="number" min="0" step="1" value="0">
+      </label>
+      <label>Counted views a month (thousands)
+        <input data-in="views" type="number" min="0" step="1" value="0">
+      </label>
+      <label>Completed cases in the year
+        <input data-in="cases" type="number" min="0" step="1" value="0">
+      </label>
+      <dl>
+        <dt>Monthly pay</dt><dd data-out="monthly">&pound;0.00</dd>
+        <dt>Yearly total</dt><dd data-out="yearly">&pound;0.00</dd>
+      </dl>
+    </section>
+
+    <section class="scenario" data-view="target">
+      <h4>On target</h4>
+      <label>Clients referred a month
+        <input data-in="clients" type="number" min="0" step="1" value="1">
+      </label>
+      <label>Counted views a month (thousands)
+        <input data-in="views" type="number" min="0" step="1" value="50">
+      </label>
+      <label>Completed cases in the year
+        <input data-in="cases" type="number" min="0" step="1" value="3">
+      </label>
+      <dl>
+        <dt>Monthly pay</dt><dd data-out="monthly">&pound;86.47</dd>
+        <dt>Yearly total</dt><dd data-out="yearly">&pound;2,537.64</dd>
+      </dl>
+    </section>
+
+    <section class="scenario" data-view="above">
+      <h4>Above target</h4>
+      <label>Clients referred a month
+        <input data-in="clients" type="number" min="0" step="1" value="3">
+      </label>
+      <label>Counted views a month (thousands)
+        <input data-in="views" type="number" min="0" step="1" value="150">
+      </label>
+      <label>Completed cases in the year
+        <input data-in="cases" type="number" min="0" step="1" value="6">
+      </label>
+      <dl>
+        <dt>Monthly pay</dt><dd data-out="monthly">&pound;259.42</dd>
+        <dt>Yearly total</dt><dd data-out="yearly">&pound;4,613.04</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<div id="pane-old" class="is-hidden">
+  <p class="note">From the old RHER website calculator, removed 11 December. These are client figures and have nothing to do with my pay.</p>
+  <p class="note">Source: synthetic demo assumptions only. Not lender data or market rates.</p>
+
+  <div class="card">
+    <h3>Inputs</h3>
+    <label>Estimated home value (&pound;)
+      <input id="old-property" type="number" min="0" step="1" value="300000">
+    </label>
+    <label>Amount to release (&pound;)
+      <input id="old-amount" type="number" min="0" step="1" value="50000">
+    </label>
+    <label>Years
+      <input id="old-years" type="number" min="1" step="1" value="15">
+    </label>
+    <label>Annual interest rate (%)
+      <input id="old-rate" type="number" min="0" step="any" value="6.5">
+    </label>
+    <label>Growth rate 1 (% a year)
+      <input id="old-g1" type="number" min="0" step="any" value="0">
+    </label>
+    <label>Growth rate 2 (% a year)
+      <input id="old-g2" type="number" min="0" step="any" value="2">
+    </label>
+    <label>Growth rate 3 (% a year)
+      <input id="old-g3" type="number" min="0" step="any" value="4">
+    </label>
+    <label>Selected growth rate
+      <select id="old-selected">
+        <option value="0">Growth rate 1</option>
+        <option value="1" selected>Growth rate 2</option>
+        <option value="2">Growth rate 3</option>
+      </select>
+    </label>
+    <p id="old-headline" class="result"></p>
+    <p class="note">Illustration only. Not an agreed rate.</p>
+  </div>
+
+  <div class="cols" id="old-cols">
+    <section class="scenario" data-col="0">
+      <h4>0% a year</h4>
+      <dl>
+        <dt>Home value</dt><dd data-home></dd>
+        <dt>Amount owed</dt><dd data-owed></dd>
+        <dt>What&rsquo;s left</dt><dd data-left></dd>
+      </dl>
+    </section>
+    <section class="scenario" data-col="1">
+      <h4>2% a year</h4>
+      <dl>
+        <dt>Home value</dt><dd data-home></dd>
+        <dt>Amount owed</dt><dd data-owed></dd>
+        <dt>What&rsquo;s left</dt><dd data-left></dd>
+      </dl>
+    </section>
+    <section class="scenario" data-col="2">
+      <h4>4% a year</h4>
+      <dl>
+        <dt>Home value</dt><dd data-home></dd>
+        <dt>Amount owed</dt><dd data-owed></dd>
+        <dt>What&rsquo;s left</dt><dd data-left></dd>
+      </dl>
+    </section>
+  </div>
+  <p class="note">Interest is added once a year. What&rsquo;s left means the home value minus the amount owed, shown as &pound;0 if the amount owed is higher than the home value. It does not include fees or selling costs.</p>
 </div>
 
 <h2>Calculator 2: the template figures model</h2>
@@ -90,10 +247,16 @@
 <script>
 (function () {
   var CASE_VALUE = 1823.64;
+  var MONEY = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 
   // Adds a pound sign, two decimals and thousands commas.
   function formatGBP(n) {
     return "\u00a3" + n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,");
+  }
+
+  function readValue(el) {
+    var v = Number(el.value);
+    return isFinite(v) && v > 0 ? v : 0;
   }
 
   // Calculator 1: slider referral card.
@@ -124,6 +287,91 @@
     });
     update();
   });
+
+  // Toggle between the pay view and the old house price view. One pane shown at a time.
+  var btnPay = document.getElementById("btn-pay");
+  var btnOld = document.getElementById("btn-old");
+  var panePay = document.getElementById("pane-pay");
+  var paneOld = document.getElementById("pane-old");
+
+  function showPane(which) {
+    var pay = which === "pay";
+    panePay.classList.toggle("is-hidden", !pay);
+    paneOld.classList.toggle("is-hidden", pay);
+    btnPay.setAttribute("aria-pressed", String(pay));
+    btnOld.setAttribute("aria-pressed", String(!pay));
+  }
+  btnPay.addEventListener("click", function () { showPane("pay"); });
+  btnOld.addEventListener("click", function () { showPane("old"); });
+  showPane("pay");
+
+  // Three month views (pay): shared inputs, one column per view.
+  // Monthly pay is rounded to pennies first, so the yearly total is exactly 12 x the monthly figure shown, plus fees.
+  var views3 = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
+
+  function updateViews() {
+    var share = readValue(document.getElementById("t-share"));
+    var rate = readValue(document.getElementById("t-rate"));
+    var fee = readValue(document.getElementById("t-fee"));
+    views3.forEach(function (col) {
+      var clients = readValue(col.querySelector("[data-in='clients']"));
+      var views = readValue(col.querySelector("[data-in='views']"));
+      var cases = readValue(col.querySelector("[data-in='cases']"));
+      var monthly = Math.round((clients * (share / 100) * CASE_VALUE + views * rate) * 100) / 100;
+      var yearly = monthly * 12 + (cases >= 3 ? fee * 6 : 0);
+      col.querySelector("[data-out='monthly']").textContent = formatGBP(monthly);
+      col.querySelector("[data-out='yearly']").textContent = formatGBP(yearly);
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-in], #t-share, #t-rate, #t-fee")).forEach(function (el) {
+    el.addEventListener("input", updateViews);
+  });
+  updateViews();
+
+  // Old house price view: roll-up copied from the old RHER calculator (old-tool.js, atYear).
+  // Percent inputs are percentages (6.5 means 6.5%).
+  function atYear(amount, property, rate, growth, year) {
+    var owed = amount * Math.pow(1 + rate / 100, year);
+    var home = property * Math.pow(1 + growth / 100, year);
+    return { year: year, owed: owed, home: home, left: Math.max(0, home - owed) };
+  }
+
+  var oldCols = Array.prototype.slice.call(document.querySelectorAll("#old-cols [data-col]"));
+
+  function updateOld() {
+    var property = readValue(document.getElementById("old-property"));
+    var amount = readValue(document.getElementById("old-amount"));
+    var years = Math.max(1, Math.round(readValue(document.getElementById("old-years"))));
+    var rate = readValue(document.getElementById("old-rate"));
+    var growth = [
+      readValue(document.getElementById("old-g1")),
+      readValue(document.getElementById("old-g2")),
+      readValue(document.getElementById("old-g3"))
+    ];
+    var selected = Number(document.getElementById("old-selected").value);
+
+    var head = atYear(amount, property, rate, growth[selected], years);
+    document.getElementById("old-headline").textContent =
+      "If you released " + MONEY.format(amount) + " today, you could owe about " + MONEY.format(head.owed) +
+      " after " + years + (years === 1 ? " year" : " years") + ", if no payments are made.";
+
+    oldCols.forEach(function (col) {
+      var i = Number(col.getAttribute("data-col"));
+      var row = atYear(amount, property, rate, growth[i], years);
+      col.classList.toggle("selected", i === selected);
+      col.querySelector("h4").textContent = growth[i] + "% a year" + (i === selected ? " (selected)" : "");
+      col.querySelector("[data-home]").textContent = MONEY.format(row.home);
+      col.querySelector("[data-owed]").textContent = MONEY.format(row.owed);
+      col.querySelector("[data-left]").textContent = MONEY.format(row.left);
+    });
+  }
+
+  ["old-property", "old-amount", "old-years", "old-rate", "old-g1", "old-g2", "old-g3", "old-selected"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", updateOld);
+    document.getElementById(id).addEventListener("change", updateOld);
+  });
+  updateOld();
 
   // Calculator 2: template figures model.
   // Total = clients x share x case value + thousands of views x rate + (fee only once 3 cases have completed).

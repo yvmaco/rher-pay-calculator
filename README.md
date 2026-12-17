@@ -22,10 +22,13 @@ This note is for the AI assistant at James's desk. Please read it all before you
 
 This repo is a small pay illustration page. I made it to help us work out a fair fee for me (Alex) for the RHER lead generation work.
 
-It is one web page, `index.html`, with two calculators on it, clearly labelled:
+It is one web page, `index.html`, with two calculators and a three month views block on it, clearly labelled:
 
 1. **Calculator 1: slider illustration.** The referral calculator from the proposal page, built 16 December. It works out pay for clients I refer to Andy, as a share of the case value.
-2. **Calculator 2: the template figures model.** A second income model, with a monthly total. It uses the template figures that were on the proposal page on 16 and 17 December and were later removed. It covers client referrals, social media views, and a flat monthly fee.
+2. **Three month views: pessimistic, on target, above target.** A block with two toggled views, shown as buttons at its top:
+   - **My pay, three month views** (shown first): a rebuild of an earlier revision, with a monthly and yearly figure for each of three views.
+   - **House price growth, from the old RHER calculator**: a port of the old "What will I owe?" scenario comparison, removed 11 December. It is client figures and has nothing to do with my pay. Its interest rate (6.5%) and growth rates (0%, 2%, 4%) are synthetic demo assumptions from the old figures file (old-rates.json), not lender data or market rates.
+3. **Calculator 2: the template figures model.** A second income model, with a monthly total. It uses the template figures that were on the proposal page on 16 and 17 December and were later removed. It covers client referrals, social media views, and a flat monthly fee.
 
 There is also a short "How to use this" note at the bottom of the page, and a short section on what counts as a real lead.
 
@@ -59,6 +62,15 @@ The numbers use one fixed value in the code, the case value.
 - Inputs: clients referred (0 to 50, whole numbers) and example share of case value (0% to 50%, steps of 0.5%).
 - Formula: **pay = clients × (share ÷ 100) × 1,823.64**
 - Default: 1 client at 2% gives 1 × 0.02 × 1,823.64 = **£36.47**.
+
+### Three month views (rebuild)
+
+- The block has two toggled views, one at a time. The first is the rebuilt pay view described below. The second is the ported old house price view: home value, amount to release, years, and three growth rate columns with Home value, Amount owed and What's left, using the old calculator's roll-up (owed = amount × (1 + rate/100)^years, home = value × (1 + growth/100)^years, left = the larger of 0 and home minus owed).
+- What it is: three columns (Pessimistic, On target, Above target), each with its own clients, counted views and completed cases, and one shared set of inputs: share of case value (default 2%), rate per 1,000 views (default £1.00) and monthly fee (default £250).
+- It is a rebuild. The original "three views" revision was never saved into the site's history, so this version was written again from memory. Every figure is an illustration, not an agreed rate.
+- Monthly pay = clients × (share ÷ 100) × 1,823.64 + views (thousands) × rate. The result is rounded to the penny.
+- Yearly total = monthly pay × 12 + (fee × 6 if completed cases ≥ 3, otherwise 0). This assumes the fee counts for 6 of the 12 months once a view reaches 3 completed cases.
+- Defaults: On target (1 client, 50 thousand views, 3 cases) gives £86.47 a month and £2,537.64 a year.
 
 ### Calculator 2: monthly total
 
