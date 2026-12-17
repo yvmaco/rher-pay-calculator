@@ -1,4 +1,4 @@
-# Handoff: pay illustration calculator
+# Handoff: pay illustration calculators
 
 ## Quick start
 
@@ -20,13 +20,22 @@ This note is for the AI assistant at James's desk. Please read it all before you
 
 ## What this repo is
 
-This repo is a small pay illustration calculator. I made it to help us work out a fair fee for me (Alex) for the RHER lead generation work.
+This repo is a small pay illustration page. I made it to help us work out a fair fee for me (Alex) for the RHER lead generation work.
 
-It is one web page, `index.html`, with one calculator, the referral card. It works out pay for clients I refer to Andy, as a share of the case value.
+It is one web page, `index.html`, with two calculators on it, clearly labelled:
 
-There is also a short "How to use this" note at the bottom of the page.
+1. **Calculator 1: slider illustration.** The referral calculator from the proposal page, built 16 December. It works out pay for clients I refer to Andy, as a share of the case value.
+2. **Calculator 2: the template figures model.** A second income model, with a monthly total. It uses the template figures that were on the proposal page on 16 and 17 December and were later removed. It covers client referrals, social media views, and a flat monthly fee.
 
-**Every number on this page is an illustration, not an agreed rate.** Nothing here is a final price, a fee, or a commission share. The current RHER proposal page has no agreed numbers on purpose. This calculator is only for working out what the options look like.
+There is also a short "How to use this" note at the bottom of the page, and a short section on what counts as a real lead.
+
+**Every number on this page is an illustration, not an agreed rate.** Nothing here is a final price, a fee, or a commission share. The current RHER proposal page has no agreed numbers on purpose. This page is only for working out what the options look like.
+
+## Where each model came from
+
+- **Calculator 1** was on the RHER proposal page, added on 16 December.
+- **Calculator 2** came from the proposal page's history. Its figures were on the page on 16 and 17 December and were then removed. They are placeholders for discussion, not a quote.
+- The **£500 website handover** was a separate one-off payment. It is not part of either monthly model.
 
 ## How to get it running
 
@@ -39,29 +48,36 @@ You do not need to install anything.
 
 The page has no fonts, no frameworks, and no external files. Everything is inside `index.html`.
 
-## What the calculator computes
+## What the calculators compute
 
-The numbers come from one value in the code, the case value.
+The numbers use one fixed value in the code, the case value.
 
 **Case value: £1,823.64.** This is the net value of a self-generated case to RHER. It is 40% of the £4,559.10 average case value, less anything paid to Alex. The 40% figure and the £4,559.10 average case value come from the figures on the RHER proposal page. If either of those changes, this value needs to change too.
 
-### Referral card
+### Calculator 1: referral card
 
 - Inputs: clients referred (0 to 50, whole numbers) and example share of case value (0% to 50%, steps of 0.5%).
 - Formula: **pay = clients × (share ÷ 100) × 1,823.64**
 - Default: 1 client at 2% gives 1 × 0.02 × 1,823.64 = **£36.47**.
 
-The result is shown in pounds with two decimal places and thousands commas.
+### Calculator 2: monthly total
+
+- Inputs: clients referred this month, referral share (%), counted social media views this month (in thousands), rate per 1,000 views (£), completed cases so far, and a flat monthly fee (£, default £250).
+- Formula: **total = clients × (share ÷ 100) × 1,823.64 + views (thousands) × rate + (fee if completed cases ≥ 3, otherwise 0)**
+- The flat fee only counts once 3 cases have completed. The page says this next to the fee input.
+- Default: 1 client at 2%, 0 views, 0 cases gives 1 × 0.02 × 1,823.64 + 0 + 0 = **£36.47**.
+
+The results are shown in pounds with two decimal places and thousands commas.
 
 ## What this session is for
 
-The sliders are a way to talk about the numbers. The goal of the session is to agree three things:
+The sliders and inputs are a way to talk about the numbers. The goal of the session is to agree three things:
 
 1. What an **underperforming** month looks like (few clients, low share).
 2. What an **on target** month looks like.
 3. What an **overperforming** month looks like.
 
-Once we agree those three, we can work out a fair monthly fee for me and a fair commission share, using the calculator as the starting point. Please help James test the scenarios, but do not invent a rate. Only the numbers that Alex and James agree in the session count as a starting point for a proposal.
+Once we agree those three, we can work out a fair monthly fee for me and a fair commission share, using the calculators as the starting point. Please help James test the scenarios, but do not invent a rate. Only the numbers that Alex and James agree in the session count as a starting point for a proposal.
 
 ## Ground rules for the assistant
 

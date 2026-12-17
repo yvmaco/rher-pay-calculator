@@ -3,25 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pay illustration calculator</title>
+<title>Pay illustration calculators</title>
 <style>
   body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
   h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.15rem; margin-top: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 2px solid #222; padding-bottom: 0.25rem; }
+  h3 { font-size: 1.1rem; margin-top: 0; }
   .card { border: 1px solid #999; padding: 1rem 1.25rem; margin: 1.5rem 0; }
   label { display: block; margin-top: 1rem; }
   input[type="range"] { display: block; width: 100%; margin-top: 0.25rem; }
+  input[type="number"] { display: block; width: 10rem; margin-top: 0.25rem; }
   .result { font-size: 1.15rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #ccc; }
   .note { font-style: italic; color: #555; font-size: 0.9rem; }
 </style>
 </head>
 <body>
 
-<h1>Pay illustration calculator</h1>
-<p>Two sliders, not a quote. The numbers move so you can see the shape of the idea; they are not agreed rates.</p>
+<h1>Pay illustration calculators</h1>
+<p>Two calculators, both illustrations. Neither is a quote, and no figure on this page is an agreed rate.</p>
+
+<h2>Calculator 1: slider illustration</h2>
+<p class="note">This is the calculator from the proposal page, built 16 December.</p>
+<p class="note">Illustration only. Not an agreed rate.</p>
 
 <div class="card" data-calc="referral">
-  <h2>If Alex refers a client to Andy</h2>
+  <h3>If Alex refers a client to Andy</h3>
   <p>Pay as a share of what a self-generated case is worth to RHER (&pound;1,823.64 net, as set out below).</p>
   <label>Clients referred this month: <b data-calc-out="clients">1</b>
     <input type="range" min="0" max="50" step="1" value="1" data-calc-in="clients" aria-label="Clients referred this month">
@@ -34,8 +40,50 @@
   <p class="note">&pound;1,823.64 is 40% of the &pound;4,559.10 average case value, less anything paid to Alex.</p>
 </div>
 
+<h2>Calculator 2: the template figures model</h2>
+<p class="note">These are the template figures that were on the proposal page on 16 and 17 December and were later removed; they are placeholders for discussion, not a quote.</p>
+<p class="note">Illustration only. Not an agreed rate.</p>
+
 <div class="card">
-  <h2>How to use this</h2>
+  <h3>Monthly model</h3>
+  <label>Clients referred this month
+    <input id="m2-clients" type="number" min="0" step="1" value="1">
+  </label>
+  <label>Referral share of the &pound;1,823.64 case value (%)
+    <input id="m2-share" type="number" min="0" step="0.5" value="2">
+  </label>
+  <label>Counted social media views this month (thousands)
+    <input id="m2-views" type="number" min="0" step="1" value="0">
+  </label>
+  <label>Rate per 1,000 views (&pound;)
+    <input id="m2-rate" type="number" min="0" step="0.25" value="1">
+  </label>
+  <p class="note">Historical note: pay per views was to be reviewed once a channel passed 250,000 views a month.</p>
+  <label>Completed cases so far
+    <input id="m2-cases" type="number" min="0" step="1" value="0">
+  </label>
+  <label>Flat monthly fee (&pound;)
+    <input id="m2-fee" type="number" min="0" step="1" value="250">
+  </label>
+  <p class="note">The &pound;250 a month only starts once 3 cases have completed.</p>
+
+  <p>Client referrals: <b id="m2-referral">&pound;36.47</b></p>
+  <p>Social media views: <b id="m2-social">&pound;0.00</b></p>
+  <p>Flat monthly fee: <b id="m2-flat">&pound;0.00</b></p>
+  <p class="result">Illustrative monthly total: <b id="m2-total">&pound;36.47</b></p>
+  <p class="note">Illustration only. Not an agreed rate.</p>
+</div>
+
+<div>
+  <h3>What counts as a real lead (from the same template)</h3>
+  <p>For client referrals, a lead counts once Alex gets Andy a client.</p>
+  <p>For other channels, a qualified lead is one on the lead scoring sheet: a named person with a property in RHER's range and genuine interest, logged and accepted by an adviser.</p>
+  <p>A bought lead only counts once it has been called and confirmed real.</p>
+  <p class="note">The &pound;500 website handover was a separate one-off payment. It is not part of the monthly model above.</p>
+</div>
+
+<div class="card">
+  <h3>How to use this</h3>
   <p>Alex and James will move the sliders together to agree what underperforming, on target and overperforming months look like, and set Alex's monthly fee and share from that.</p>
 </div>
 
@@ -48,6 +96,7 @@
     return "\u00a3" + n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,");
   }
 
+  // Calculator 1: slider referral card.
   Array.prototype.slice.call(document.querySelectorAll("[data-calc]")).forEach(function (card) {
     var kind = card.getAttribute("data-calc");
     var inputs = {};
@@ -75,6 +124,28 @@
     });
     update();
   });
+
+  // Calculator 2: template figures model.
+  // Total = clients x share x case value + thousands of views x rate + (fee only once 3 cases have completed).
+  function readNumber(id) {
+    var v = Number(document.getElementById(id).value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function updateModel2() {
+    var referral = readNumber("m2-clients") * (readNumber("m2-share") / 100) * CASE_VALUE;
+    var social = readNumber("m2-views") * readNumber("m2-rate");
+    var flat = readNumber("m2-cases") >= 3 ? readNumber("m2-fee") : 0;
+    document.getElementById("m2-referral").textContent = formatGBP(referral);
+    document.getElementById("m2-social").textContent = formatGBP(social);
+    document.getElementById("m2-flat").textContent = formatGBP(flat);
+    document.getElementById("m2-total").textContent = formatGBP(referral + social + flat);
+  }
+
+  ["m2-clients", "m2-share", "m2-views", "m2-rate", "m2-cases", "m2-fee"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", updateModel2);
+  });
+  updateModel2();
 })();
 </script>
 
