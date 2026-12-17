@@ -50,13 +50,13 @@ The numbers come from one value in the code, the case value.
 
 ### Referral card
 
-- Inputs: clients referred (0 to 5, whole numbers) and example share of case value (0% to 10%, steps of 0.5%).
+- Inputs: clients referred (0 to 50, whole numbers) and example share of case value (0% to 50%, steps of 0.5%).
 - Formula: **pay = clients × (share ÷ 100) × 1,823.64**
 - Default: 1 client at 2% gives 1 × 0.02 × 1,823.64 = **£36.47**.
 
 ### Views card
 
-- Inputs: views this month in thousands (0 to 500, steps of 10) and example rate per 1,000 views (£0 to £5, steps of £0.25).
+- Inputs: views this month in thousands (0 to 500, steps of 10) and example rate per 1,000 views (£0 to £50, steps of £0.25).
 - Formula: **pay = views × rate**, where views is the number of thousands on the slider.
 - Default: 50 thousand views at £1.00 gives 50 × 1.00 = **£50.00**.
 
