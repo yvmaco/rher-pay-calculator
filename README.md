@@ -2,6 +2,14 @@
 
 ## Quick start
 
+If you are an assistant that cannot run commands, use the live link or read these steps out for James to do himself.
+
+**Easiest, no download:** open the live page at https://yvmaco.github.io/rher-pay-calculator/ (it is the same index.html, served by GitHub Pages).
+
+**No terminal:** download the repo as a ZIP from the GitHub page, unzip, double click index.html. Works offline.
+
+**With a terminal:**
+
 ```
 git clone https://github.com/yvmaco/rher-pay-calculator && cd rher-pay-calculator && python -m http.server 8000
 ```
