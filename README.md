@@ -22,10 +22,7 @@ This note is for the AI assistant at James's desk. Please read it all before you
 
 This repo is a small pay illustration calculator. I made it to help us work out a fair fee for me (Alex) for the RHER lead generation work.
 
-It is one web page, `index.html`, with two calculators:
-
-1. **Referral card.** Pay for clients I refer to Andy, as a share of the case value.
-2. **Views card.** Pay for social channel views, as a rate per 1,000 views.
+It is one web page, `index.html`, with one calculator, the referral card. It works out pay for clients I refer to Andy, as a share of the case value.
 
 There is also a short "How to use this" note at the bottom of the page.
 
@@ -42,7 +39,7 @@ You do not need to install anything.
 
 The page has no fonts, no frameworks, and no external files. Everything is inside `index.html`.
 
-## What the calculators compute
+## What the calculator computes
 
 The numbers come from one value in the code, the case value.
 
@@ -54,19 +51,13 @@ The numbers come from one value in the code, the case value.
 - Formula: **pay = clients × (share ÷ 100) × 1,823.64**
 - Default: 1 client at 2% gives 1 × 0.02 × 1,823.64 = **£36.47**.
 
-### Views card
-
-- Inputs: views this month in thousands (0 to 500, steps of 10) and example rate per 1,000 views (£0 to £50, steps of £0.25).
-- Formula: **pay = views × rate**, where views is the number of thousands on the slider.
-- Default: 50 thousand views at £1.00 gives 50 × 1.00 = **£50.00**.
-
-Both results are shown in pounds with two decimal places and thousands commas.
+The result is shown in pounds with two decimal places and thousands commas.
 
 ## What this session is for
 
 The sliders are a way to talk about the numbers. The goal of the session is to agree three things:
 
-1. What an **underperforming** month looks like (low clients, low views).
+1. What an **underperforming** month looks like (few clients, low share).
 2. What an **on target** month looks like.
 3. What an **overperforming** month looks like.
 
