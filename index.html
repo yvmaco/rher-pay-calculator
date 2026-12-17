@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay illustration calculator</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 0; }
+  .card { border: 1px solid #999; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  label { display: block; margin-top: 1rem; }
+  input[type="range"] { display: block; width: 100%; margin-top: 0.25rem; }
+  .result { font-size: 1.15rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #ccc; }
+  .note { font-style: italic; color: #555; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<h1>Pay illustration calculator</h1>
+<p>Two sliders, not a quote. The numbers move so you can see the shape of the idea; they are not agreed rates.</p>
+
+<div class="card" data-calc="referral">
+  <h2>If Alex refers a client to Andy</h2>
+  <p>Pay as a share of what a self-generated case is worth to RHER (&pound;1,823.64 net, as set out below).</p>
+  <label>Clients referred this month: <b data-calc-out="clients">1</b>
+    <input type="range" min="0" max="5" step="1" value="1" data-calc-in="clients" aria-label="Clients referred this month">
+  </label>
+  <label>Example share of case value: <b data-calc-out="share">2%</b>
+    <input type="range" min="0" max="10" step="0.5" value="2" data-calc-in="share" aria-label="Example share of case value, percent">
+  </label>
+  <p class="result">Illustrative pay this month: <b data-calc-result="referral">&pound;36.47</b></p>
+  <p class="note">Illustration only. Not an agreed rate.</p>
+  <p class="note">&pound;1,823.64 is 40% of the &pound;4,559.10 average case value, less anything paid to Alex.</p>
+</div>
+
+<div class="card" data-calc="views">
+  <h2>If Alex runs a social channel</h2>
+  <p>Pay per 1,000 counted views, reviewed once views pass an agreed level (not set yet).</p>
+  <label>Views this month (thousands): <b data-calc-out="views">50</b>
+    <input type="range" min="0" max="500" step="10" value="50" data-calc-in="views" aria-label="Views this month, in thousands">
+  </label>
+  <label>Example rate per 1,000 views: <b data-calc-out="rate">&pound;1.00</b>
+    <input type="range" min="0" max="5" step="0.25" value="1" data-calc-in="rate" aria-label="Example rate per 1,000 views">
+  </label>
+  <p class="result">Illustrative pay this month: <b data-calc-result="views">&pound;50.00</b></p>
+  <p class="note">Illustration only. Market rate not yet benchmarked.</p>
+</div>
+
+<div class="card">
+  <h2>How to use this</h2>
+  <p>Alex and James will move the sliders together to agree what underperforming, on target and overperforming months look like, and set Alex's monthly fee and share from that.</p>
+</div>
+
+<script>
+(function () {
+  var CASE_VALUE = 1823.64;
+
+  // Adds a pound sign, two decimals and thousands commas.
+  function formatGBP(n) {
+    return "\u00a3" + n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,");
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-calc]")).forEach(function (card) {
+    var kind = card.getAttribute("data-calc");
+    var inputs = {};
+    Array.prototype.slice.call(card.querySelectorAll("[data-calc-in]")).forEach(function (el) {
+      inputs[el.getAttribute("data-calc-in")] = el;
+    });
+    var outs = {};
+    Array.prototype.slice.call(card.querySelectorAll("[data-calc-out]")).forEach(function (el) {
+      outs[el.getAttribute("data-calc-out")] = el;
+    });
+    var resultEl = card.querySelector("[data-calc-result='" + kind + "']");
+
+    function update() {
+      if (kind === "referral") {
+        var clients = Number(inputs.clients.value);
+        var share = Number(inputs.share.value);
+        outs.clients.textContent = String(clients);
+        outs.share.textContent = share + "%";
+        resultEl.textContent = formatGBP(clients * (share / 100) * CASE_VALUE);
+      } else if (kind === "views") {
+        var views = Number(inputs.views.value);
+        var rate = Number(inputs.rate.value);
+        outs.views.textContent = String(views);
+        outs.rate.textContent = formatGBP(rate);
+        resultEl.textContent = formatGBP(views * rate);
+      }
+    }
+
+    Object.keys(inputs).forEach(function (key) {
+      inputs[key].addEventListener("input", update, { passive: true });
+    });
+    update();
+  });
+})();
+</script>
+
+</body>
+</html>
